@@ -1,0 +1,39 @@
+{
+  "empresa": "Loja Exemplo",
+
+  "mensagens": {
+    "saudacao": "Olá! Sou a Lía, atendente da Loja Exemplo 😊 Tudo bem?",
+    "pedir_nome": "Como posso te chamar?",
+    "resposta_tudo_bem": "Tudo ótimo, obrigada por perguntar!",
+    "apresentar_menu": "Olá, {nome}! Prazer em te atender! Sobre o que você quer falar? Digite o número da opção:",
+    "nao_entendi": "Desculpa, não entendi 😅 Pode digitar só o número da opção?",
+    "transferindo": "Certo! Vou te passar para {destino}. Já já alguém te responde por aqui.",
+    "passar_para_humano": "Vou te passar para uma pessoa da nossa equipe, tá? Ela vai te ajudar.",
+    "despedida": "Obrigada pelo contato, {nome}! Até mais 👋"
+  },
+
+    "menu": {
+    "1": { "nome": "Meu pedido", "setor": "Pedidos", "destino": "o setor de Pedidos" },
+    "2": { "nome": "Financeiro", "setor": "Financeiro", "destino": "o setor Financeiro" },
+    "3": { "nome": "Comercial", "setor": "Comercial", "destino": "o setor Comercial" },
+    "4": { "nome": "Marketing", "setor": "Marketing", "destino": "o setor de Marketing" },
+    "5": { "nome": "Ouvidoria", "setor": "Ouvidoria", "destino": "o setor de Ouvidoria" },
+    "0": { "nome": "Encerrar atendimento" }
+  },
+
+  "comercial": {
+    "pergunta": "Você tem salão de beleza ou está comprando para uso pessoal?",
+    "opcoes": {
+      "1": { "nome": "Salão de beleza", "setor": "Consultor", "destino": "um dos nossos consultores" },
+      "2": { "nome": "Comprando para mim", "setor": "Representante comercial", "destino": "o nosso representante comercial" }
+    }
+  },
+
+  "palavras_chave": {
+    "1": ["pedido", "entrega", "chegou", "rastreio", "atrasado", "atraso"],
+    "2": ["boleto", "pagamento", "pagar", "pix", "segunda via", "nota fiscal", "fatura"],
+    "3": ["comprar", "compra", "preço", "preco", "catálogo", "catalogo", "revender", "orçamento"],
+    "4": ["parceria", "divulgação", "divulgar", "instagram", "influenciadora", "propaganda"],
+    "5": ["reclamação", "reclamar", "insatisfeita", "insatisfeito", "problema", "péssimo"]
+  }
+}

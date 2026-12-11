@@ -37,3 +37,6 @@ build/
 
 ### Mac OS ###
 .DS_Store
+# Dados reais da empresa e segredos: nunca vao para o GitHub
+src/main/resources/mye.json
+.env
