@@ -1,11 +1,22 @@
 package io.github.yasmindev48;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+// "import" = trazer ferramentas de outras biblioteca, igual ao Python
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+
+import java.io.InputStream;
+
 public class Main {
     static void main() {
-        IO.println("Olá!" + "Sou a Lía, " + "atendente virtual. ");
-        String nome = IO.readln("Qual é o seu nome ?");
-        IO.println("Prazer, " + nome + "!");
+        ObjectMapper leitor = new ObjectMapper();
+
+        InputStream arquivo = Main.class.getResourceAsStream("/exemplo.json");
+
+        JsonNode dados = leitor.readTree(arquivo);
+
+        String saudacao = dados.get("mensagens").get("saudacao").asString();
+
+        IO.println(saudacao);
+
     }
 }
