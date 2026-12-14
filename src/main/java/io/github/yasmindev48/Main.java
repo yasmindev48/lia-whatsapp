@@ -7,15 +7,13 @@ import tools.jackson.databind.JsonNode;
 public class Main {
     static void main() {
         JsonNode dados = Fluxo.carregarDados("exemplo.json");
-        IO.println(Fluxo.decidirEscolha("0", dados));
-        IO.println(Fluxo.decidirEscolha("2", dados));
-        IO.println(Fluxo.decidirEscolha("3", dados));
-        IO.println(Fluxo.decidirEscolha("abc", dados));
-        IO.println(Fluxo.decidirComercial("1", dados));
-        IO.println(Fluxo.decidirComercial("2", dados));
-        IO.println(Fluxo.decidirComercial("9", dados));
-        IO.println(Fluxo.classificarTexto("quero meu BOLETO", dados ));
-        IO.println(Fluxo.classificarTexto("oi, tudo bem?", dados));
+        JsonNode mensagens = dados.get("mensagens");
+        IO.println(mensagens.get("saudacao").asString());
+        String nome = IO.readln(mensagens.get("pedir_nome").asString() + " ");
+        IO.println(mensagens.get("apresentar_menu").asString().replace("{nome}", nome));
+        for (var item : dados.get("menu").properties()) {
+            IO.println(item.getKey() + ". " + item.getValue().get("nome").asString());
+        }
 
     }
 
