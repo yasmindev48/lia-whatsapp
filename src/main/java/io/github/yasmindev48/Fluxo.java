@@ -11,6 +11,7 @@ public class Fluxo {
         InputStream arquivo = Fluxo.class.getResourceAsStream("/" + nomeArquivo);
         return leitor.readTree(arquivo);
     }
+
     public static Decisao decidirEscolha(String escolha, JsonNode dados) {
         if (escolha.equals("0")) {
             return new Decisao("encerrar", null);
@@ -26,6 +27,7 @@ public class Fluxo {
         return new Decisao("nao_entendi", null);
 
     }
+
     public static Decisao decidirComercial(String resposta, JsonNode dados) {
         JsonNode opcoes = dados.get("comercial").get("opcoes");
         if (opcoes.has(resposta)) {
@@ -33,8 +35,20 @@ public class Fluxo {
             return new Decisao("encaminhar", setor);
         }
         return new Decisao("passar_para_humano", "Comercial");
+    }
 
+    public static String classificarTexto(String texto, JsonNode dados) {
+        texto = texto.toLowerCase();
+        for (var item : dados.get("palavras_chave").properties()) {
+            String opcao = item.getKey();
+            JsonNode palavras = item.getValue();
+            for (JsonNode palavra : palavras) {
+                if (texto.contains(palavra.asString())) {
+                    return opcao;
 
-
+                }
+            }
+        }
+        return null;
     }
 }

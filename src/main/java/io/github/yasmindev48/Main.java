@@ -14,6 +14,9 @@ public class Main {
         IO.println(Fluxo.decidirComercial("1", dados));
         IO.println(Fluxo.decidirComercial("2", dados));
         IO.println(Fluxo.decidirComercial("9", dados));
+        IO.println(Fluxo.classificarTexto("quero meu BOLETO", dados ));
+        IO.println(Fluxo.classificarTexto("oi, tudo bem?", dados));
+
     }
 
 }
