@@ -1,22 +1,16 @@
 package io.github.yasmindev48;
 
 // "import" = trazer ferramentas de outras biblioteca, igual ao Python
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.ObjectMapper;
 
-import java.io.InputStream;
+import tools.jackson.databind.JsonNode;
 
 public class Main {
     static void main() {
-        ObjectMapper leitor = new ObjectMapper();
-
-        InputStream arquivo = Main.class.getResourceAsStream("/exemplo.json");
-
-        JsonNode dados = leitor.readTree(arquivo);
-
-        String saudacao = dados.get("mensagens").get("saudacao").asString();
-
-        IO.println(saudacao);
+        JsonNode dados = Fluxo.carregarDados("exemplo.json");
+        IO.println(Fluxo.decidirEscolha("0", dados));
+        IO.println(Fluxo.decidirEscolha("2", dados));
+        IO.println(Fluxo.decidirEscolha("3", dados));
+        IO.println(Fluxo.decidirEscolha("abc", dados));
 
     }
 }

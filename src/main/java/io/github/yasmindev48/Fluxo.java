@@ -10,7 +10,20 @@ public class Fluxo {
         ObjectMapper leitor = new ObjectMapper();
         InputStream arquivo = Fluxo.class.getResourceAsStream("/" + nomeArquivo);
         return leitor.readTree(arquivo);
+    }
+    public static Decisao decidirEscolha(String escolha, JsonNode dados) {
+        if (escolha.equals("0")) {
+            return new Decisao("encerrar", null);
+        }
+        if (escolha.equals("3")) {
+            return new Decisao("comercial", null);
+        }
+        if (dados.get("menu").has(escolha)) {
+            String setor = dados.get("menu").get(escolha).get("setor").asString();
+            return new Decisao("encaminhar", setor);
 
+        }
+        return new Decisao("nao_entendi", null);
 
     }
 }
