@@ -11,6 +11,9 @@ public class Main {
         IO.println(Fluxo.decidirEscolha("2", dados));
         IO.println(Fluxo.decidirEscolha("3", dados));
         IO.println(Fluxo.decidirEscolha("abc", dados));
-
+        IO.println(Fluxo.decidirComercial("1", dados));
+        IO.println(Fluxo.decidirComercial("2", dados));
+        IO.println(Fluxo.decidirComercial("9", dados));
     }
+
 }

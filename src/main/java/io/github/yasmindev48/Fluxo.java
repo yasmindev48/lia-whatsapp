@@ -26,4 +26,15 @@ public class Fluxo {
         return new Decisao("nao_entendi", null);
 
     }
+    public static Decisao decidirComercial(String resposta, JsonNode dados) {
+        JsonNode opcoes = dados.get("comercial").get("opcoes");
+        if (opcoes.has(resposta)) {
+            String setor = opcoes.get(resposta).get("setor").asString();
+            return new Decisao("encaminhar", setor);
+        }
+        return new Decisao("passar_para_humano", "Comercial");
+
+
+
+    }
 }
