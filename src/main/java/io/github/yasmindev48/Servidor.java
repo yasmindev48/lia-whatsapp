@@ -144,7 +144,7 @@ public class Servidor {
             }
         }
         if (resposta.transferirPara() != null) {
-            Log.info("🔔 [TRANSFERIR → " + resposta.transferirPara() + "] cliente "
+            Log.info("🔔 [TRANSFERIR → " + resposta.transferirPara() + "] Cliente: "
                     + conversa.getNome() + " (" + mensagem.numero() + ")");
         }
     }

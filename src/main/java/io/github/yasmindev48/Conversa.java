@@ -88,7 +88,8 @@ public class Conversa {
         if (texto == null || texto.isBlank()) {
             return Resposta.so(mensagem(dados, "pedir_nome"));
         }
-        nome = texto.length() > TAMANHO_MAXIMO_NOME ? texto.substring(0, TAMANHO_MAXIMO_NOME) : texto;
+        String cortado = texto.length() > TAMANHO_MAXIMO_NOME ? texto.substring(0, TAMANHO_MAXIMO_NOME) : texto;
+        nome = formatarNome(cortado);
         etapa = Etapa.MENU;
         String apresentacao = mensagem(dados, "apresentar_menu").replace("{nome}", nome);
         return Resposta.so(apresentacao, Fluxo.montarMenu(dados));
@@ -164,6 +165,31 @@ public class Conversa {
         etapa = Etapa.INICIO;
         nome = null;
         tentativas = 0;
+    }
+
+    // Partes de nome que ficam minúsculas no meio: "Ana da Silva", "João dos Santos"
+    private static final java.util.Set<String> PARTICULAS = java.util.Set.of("da", "de", "do", "das", "dos", "e");
+
+    /**
+     * Ajeita o nome digitado: primeira letra de cada nome maiúscula, o resto minúscula.
+     * "yasmin" → "Yasmin" · "MARIA CLARA" → "Maria Clara" · "ana da silva" → "Ana da Silva"
+     */
+    static String formatarNome(String texto) {
+        java.util.Locale portugues = java.util.Locale.of("pt", "BR");
+        String[] partes = texto.strip().split("\\s+");   // separa nos espaços (um ou mais)
+        StringBuilder resultado = new StringBuilder();
+        for (int i = 0; i < partes.length; i++) {
+            String parte = partes[i].toLowerCase(portugues);
+            boolean ficaMinuscula = i > 0 && PARTICULAS.contains(parte);
+            if (!ficaMinuscula && !parte.isEmpty()) {
+                parte = parte.substring(0, 1).toUpperCase(portugues) + parte.substring(1);
+            }
+            if (i > 0) {
+                resultado.append(" ");
+            }
+            resultado.append(parte);
+        }
+        return resultado.toString();
     }
 
     // Atalho: pega um texto de "mensagens" no JSON

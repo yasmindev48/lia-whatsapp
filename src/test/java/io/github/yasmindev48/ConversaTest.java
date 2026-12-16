@@ -49,6 +49,23 @@ class ConversaTest {
     }
 
     @Test
+    void nomeComecaComLetraMaiuscula() {
+        assertEquals("Yasmin", Conversa.formatarNome("yasmin"));
+        assertEquals("Maria Clara", Conversa.formatarNome("MARIA CLARA"));
+        assertEquals("Ana da Silva", Conversa.formatarNome("ana da silva"));
+        assertEquals("João dos Santos", Conversa.formatarNome("  joão   dos santos "));
+    }
+
+    @Test
+    void aApresentacaoUsaONomeAjeitado() {
+        Conversa conversa = new Conversa();
+        conversa.responder("oi", dados);
+        Resposta resposta = conversa.responder("yasmin", dados);
+
+        assertTrue(resposta.mensagens().get(0).contains("Olá, Yasmin!"));
+    }
+
+    @Test
     void numeroDoMenuTransfereParaOSetor() {
         Conversa conversa = conversaNoMenu();
         Resposta resposta = conversa.responder("2", dados);
