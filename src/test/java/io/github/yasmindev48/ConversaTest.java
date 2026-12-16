@@ -7,6 +7,7 @@ import java.time.Duration;
 import java.time.Instant;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -54,6 +55,50 @@ class ConversaTest {
         assertEquals("Maria Clara", Conversa.formatarNome("MARIA CLARA"));
         assertEquals("Ana da Silva", Conversa.formatarNome("ana da silva"));
         assertEquals("João dos Santos", Conversa.formatarNome("  joão   dos santos "));
+    }
+
+    @Test
+    void respostaAoTudoBemNaoViraNome() {
+        Conversa conversa = new Conversa();
+        conversa.responder("oi", dados);
+        Resposta resposta = conversa.responder("Tudo sim, e com você?", dados);
+
+        assertEquals("Tudo ótimo, obrigada por perguntar!", resposta.mensagens().get(0));
+        assertEquals("Como posso te chamar?", resposta.mensagens().get(1));
+        assertEquals(Conversa.Etapa.NOME, conversa.getEtapa());
+
+        // Depois ela recebe o nome normalmente
+        conversa.responder("yasmin", dados);
+        assertEquals("Yasmin", conversa.getNome());
+    }
+
+    @Test
+    void cumprimentoENomeNaMesmaMensagem() {
+        Conversa conversa = new Conversa();
+        conversa.responder("Oi", dados);
+        Resposta resposta = conversa.responder("Tudo ótimo e com vc\nYasmin", dados);
+
+        assertEquals("Yasmin", conversa.getNome());
+        assertEquals(Conversa.Etapa.MENU, conversa.getEtapa());
+        assertEquals("Tudo ótimo, obrigada por perguntar!", resposta.mensagens().get(0));
+        assertTrue(resposta.mensagens().get(1).contains("Olá, Yasmin!"));
+    }
+
+    @Test
+    void achaONomeEmFrasesComuns() {
+        assertEquals("Maria", Conversa.extrairNome("Oi, sou a Maria"));
+        assertEquals("ana da silva", Conversa.extrairNome("Meu nome é ana da silva"));
+        assertEquals("Yasmin", Conversa.extrairNome("Tudo bem! Me chamo Yasmin."));
+        assertEquals(null, Conversa.extrairNome("Tudo sim, e com você?"));
+    }
+
+    @Test
+    void reconheceCumprimentosMasNaoConfundeNomes() {
+        assertTrue(Conversa.pareceCumprimento("tudo bem"));
+        assertTrue(Conversa.pareceCumprimento("Bom dia!"));
+        assertTrue(Conversa.pareceCumprimento("td sim"));
+        assertFalse(Conversa.pareceCumprimento("Moisés"));
+        assertFalse(Conversa.pareceCumprimento("Maria Clara"));
     }
 
     @Test

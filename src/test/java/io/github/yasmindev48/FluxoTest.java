@@ -31,6 +31,11 @@ class FluxoTest {
     }
 
     @Test
+    void seisOutrosAssuntosVaiParaOuvidoria() {
+        assertEquals(new Decisao("encaminhar", "Ouvidoria"), Fluxo.decidirEscolha("6", dados));
+    }
+
+    @Test
     void textoQualquerNaoEntende() {
         assertEquals(new Decisao("nao_entendi", null), Fluxo.decidirEscolha("abc", dados));
     }
@@ -74,6 +79,6 @@ class FluxoTest {
     void montaOMenuComUmaOpcaoPorLinha() {
         String menu = Fluxo.montarMenu(dados);
         assertEquals("1. Meu pedido", menu.lines().findFirst().orElse(""));
-        assertEquals(6, menu.lines().count());
+        assertEquals(7, menu.lines().count());
     }
 }

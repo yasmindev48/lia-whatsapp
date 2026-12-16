@@ -7,8 +7,8 @@
     "resposta_tudo_bem": "Tudo ótimo, obrigada por perguntar!",
     "apresentar_menu": "Olá, {nome}! Prazer em te atender! Sobre o que você quer falar? Digite o número da opção:",
     "nao_entendi": "Desculpa, não entendi 😅 Pode digitar só o número da opção?",
-    "transferindo": "Certo! Vou te passar para {destino}. Já já alguém te responde por aqui.",
-    "passar_para_humano": "Vou te passar para uma pessoa da nossa equipe, tá? Ela vai te ajudar.",
+    "transferindo": "Certo! Vou te encaminhar para {destino}. Enquanto isso, por favor, nos informe o motivo do seu contato para agilizarmos o atendimento.",
+    "passar_para_humano": "Vou encaminhar você para uma pessoa da nossa equipe. Enquanto isso, por favor, nos informe o motivo do seu contato para agilizarmos o atendimento.",
     "despedida": "Obrigada pelo contato, {nome}! Até mais 👋"
   },
 
@@ -18,6 +18,7 @@
     "3": { "nome": "Comercial", "setor": "Comercial", "destino": "o setor Comercial" },
     "4": { "nome": "Marketing", "setor": "Marketing", "destino": "o setor de Marketing" },
     "5": { "nome": "Ouvidoria", "setor": "Ouvidoria", "destino": "o setor de Ouvidoria" },
+    "6": { "nome": "Outros assuntos", "setor": "Ouvidoria", "destino": "o setor de Ouvidoria" },
     "0": { "nome": "Encerrar atendimento" }
   },
 

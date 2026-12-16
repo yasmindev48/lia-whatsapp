@@ -88,10 +88,25 @@ public class Conversa {
         if (texto == null || texto.isBlank()) {
             return Resposta.so(mensagem(dados, "pedir_nome"));
         }
-        String cortado = texto.length() > TAMANHO_MAXIMO_NOME ? texto.substring(0, TAMANHO_MAXIMO_NOME) : texto;
+        // A Lía pergunta "Tudo bem?" na saudação, então a resposta pode vir com cumprimento,
+        // com nome, ou com os dois ("Tudo ótimo e com vc" + "Yasmin" na mesma mensagem).
+        String nomeEncontrado = extrairNome(texto);
+        boolean cumprimentou = pareceCumprimento(texto);
+
+        // Só cumprimento, sem nome: agradece e pergunta o nome de novo (continua na etapa NOME)
+        if (nomeEncontrado == null) {
+            return Resposta.so(mensagem(dados, "resposta_tudo_bem"), mensagem(dados, "pedir_nome"));
+        }
+
+        String cortado = nomeEncontrado.length() > TAMANHO_MAXIMO_NOME
+                ? nomeEncontrado.substring(0, TAMANHO_MAXIMO_NOME) : nomeEncontrado;
         nome = formatarNome(cortado);
         etapa = Etapa.MENU;
         String apresentacao = mensagem(dados, "apresentar_menu").replace("{nome}", nome);
+        if (cumprimentou) {
+            // Respondeu o "tudo bem" e disse o nome: a Lía agradece antes de mostrar o menu
+            return Resposta.so(mensagem(dados, "resposta_tudo_bem"), apresentacao, Fluxo.montarMenu(dados));
+        }
         return Resposta.so(apresentacao, Fluxo.montarMenu(dados));
     }
 
@@ -165,6 +180,63 @@ public class Conversa {
         etapa = Etapa.INICIO;
         nome = null;
         tentativas = 0;
+    }
+
+    // Palavras que indicam que a resposta é um cumprimento, e não um nome
+    private static final java.util.Set<String> PALAVRAS_DE_CUMPRIMENTO = java.util.Set.of(
+            "tudo", "td", "bem", "bom", "boa", "dia", "tarde", "noite", "oi", "oie", "olá", "ola",
+            "você", "voce", "vc", "obrigada", "obrigado", "sim", "ótimo", "otimo", "ótima", "otima",
+            "tranquilo", "tranquila", "beleza", "blz", "joia");
+
+    /**
+     * true quando o texto parece um cumprimento ("Tudo sim, e com você?", "bom dia!")
+     * e não um nome. Compara palavra por palavra, para não confundir nomes como "Moisés" (que tem "oi" dentro).
+     */
+    static boolean pareceCumprimento(String texto) {
+        if (texto.contains("?")) {
+            return true;
+        }
+        String limpo = texto.toLowerCase(java.util.Locale.of("pt", "BR")).replaceAll("[^\\p{L}\\s]", " ");
+        for (String palavra : limpo.split("\\s+")) {
+            if (PALAVRAS_DE_CUMPRIMENTO.contains(palavra)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Começos de frase que não fazem parte do nome ("meu nome é Ana" → "Ana"). Os mais longos primeiro.
+    private static final java.util.List<String> APRESENTACOES = java.util.List.of(
+            "meu nome é ", "meu nome e ", "me chamo ", "aqui é a ", "aqui é o ", "aqui é ",
+            "sou a ", "sou o ", "sou ");
+
+    /**
+     * Procura o nome dentro da mensagem. Separa em pedaços (linhas, vírgulas, pontos, ! e ?),
+     * pula os pedaços que são cumprimento e devolve o último que sobrar.
+     * Devolve null quando a mensagem só tem cumprimento.
+     *   "Tudo ótimo e com vc\nYasmin" → "Yasmin" · "Oi, sou a Maria" → "Maria" · "Tudo sim, e você?" → null
+     */
+    static String extrairNome(String texto) {
+        String nomeAchado = null;
+        for (String pedaco : texto.split("[\\n,.!?;]+")) {
+            String limpo = pedaco.strip();
+            if (limpo.isEmpty() || pareceCumprimento(limpo)) {
+                continue;
+            }
+            nomeAchado = tirarApresentacao(limpo);
+        }
+        return (nomeAchado == null || nomeAchado.isBlank()) ? null : nomeAchado;
+    }
+
+    // Tira "meu nome é", "me chamo", "sou a"... do começo
+    private static String tirarApresentacao(String pedaco) {
+        String minusculo = pedaco.toLowerCase(java.util.Locale.of("pt", "BR"));
+        for (String inicio : APRESENTACOES) {
+            if (minusculo.startsWith(inicio)) {
+                return pedaco.substring(inicio.length()).strip();
+            }
+        }
+        return pedaco;
     }
 
     // Partes de nome que ficam minúsculas no meio: "Ana da Silva", "João dos Santos"
