@@ -78,7 +78,11 @@ public class Servidor {
     private void verificarWebhook(HttpExchange troca) throws IOException {
         Map<String, String> parametros = lerParametros(troca.getRequestURI().getRawQuery());
         String modo = parametros.get("hub.mode");
+        // .strip() tira espaços no começo e no fim (às vezes vêm junto quando o token é copiado e colado)
         String token = parametros.get("hub.verify_token");
+        if (token != null) {
+            token = token.strip();
+        }
         String desafio = parametros.get("hub.challenge");
 
         if ("subscribe".equals(modo) && verifyToken != null && verifyToken.equals(token) && desafio != null) {
